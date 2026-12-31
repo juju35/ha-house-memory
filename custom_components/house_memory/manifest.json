@@ -1,0 +1,12 @@
+{
+  "domain": "house_memory",
+  "name": "House Memory",
+  "codeowners": ["@juju35"],
+  "config_flow": true,
+  "documentation": "https://github.com/juju35/ha-house-memory",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/juju35/ha-house-memory/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

@@ -1,0 +1,24 @@
+add_note:
+  name: Add room reference note
+  description: Save a paint code, tile size, measurement, or renovation note for a room.
+  fields:
+    room:
+      name: Room
+      required: true
+      selector:
+        text:
+    category:
+      name: Category
+      required: true
+      selector:
+        text:
+    value:
+      name: Value
+      required: true
+      selector:
+        text:
+    note:
+      name: Note
+      required: false
+      selector:
+        text:

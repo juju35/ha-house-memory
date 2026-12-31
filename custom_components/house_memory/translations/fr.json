@@ -1,0 +1,22 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mémoire de la Maison",
+        "data": {
+          "home_name": "Nom de la maison"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "rooms_count": {
+        "name": "Pièces documentées"
+      },
+      "notes_count": {
+        "name": "Notes enregistrées"
+      }
+    }
+  }
+}

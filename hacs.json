@@ -1,0 +1,8 @@
+{
+  "name": "House Memory",
+  "content_in_root": false,
+  "render_readme": true,
+  "zip_release": true,
+  "filename": "house_memory.zip",
+  "homeassistant": "2025.8.0"
+}
