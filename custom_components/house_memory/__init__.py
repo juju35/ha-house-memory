@@ -30,15 +30,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = {"book": book, "store": store, "entities": []}
 
     async def handle_add_note(call: ServiceCall) -> None:
-        book.add_note(
-            call.data["room"],
-            call.data["category"],
-            call.data["value"],
-            call.data.get("note", ""),
-        )
-        await store.async_save({"rooms": book.rooms})
-        for ent in hass.data[DOMAIN][entry.entry_id]["entities"]:
-            ent.async_write_ha_state()
+        for data in list(hass.data.get(DOMAIN, {}).values()):
+            data["book"].add_note(
+                call.data["room"],
+                call.data["category"],
+                call.data["value"],
+                call.data.get("note", ""),
+            )
+            await data["store"].async_save({"rooms": data["book"].rooms})
+            for ent in data["entities"]:
+                ent.async_write_ha_state()
 
     if not hass.services.has_service(DOMAIN, SERVICE_ADD_NOTE):
         hass.services.async_register(DOMAIN, SERVICE_ADD_NOTE, handle_add_note, schema=ADD_NOTE_SCHEMA)
@@ -50,5 +51,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     unloaded = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unloaded:
-        hass.data[DOMAIN].pop(entry.entry_id, None)
+        hass.data.get(DOMAIN, {}).pop(entry.entry_id, None)
+        if not hass.data.get(DOMAIN):
+            hass.services.async_remove(DOMAIN, SERVICE_ADD_NOTE)
     return unloaded
