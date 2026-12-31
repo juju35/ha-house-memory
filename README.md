@@ -19,6 +19,16 @@ Keep paint references, tile sizes, measurements and renovation notes for each ro
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-house-memory&category=integration)
 
+## Features
+
+- Persistent per-room store for paint codes, tile sizes, measurements, and renovation notes
+- `house_memory.add_note` service with safe multi-entry dispatch and unload cleanup
+- Documented rooms count and saved notes count sensors
+
+## Prerequisites
+
+- Home Assistant 2025.8.0 or newer
+
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
