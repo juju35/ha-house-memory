@@ -1,44 +1,53 @@
-"""Sensor platform for House Memory."""
+"""Sensors of House Memory."""
 
 from __future__ import annotations
 
 from typing import Any
 
 from homeassistant.components.sensor import SensorEntity, SensorStateClass
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
+from . import HouseMemoryConfigEntry
 from .const import DOMAIN
-from .store import HouseMemoryBook
+
+PARALLEL_UPDATES = 0
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
-    book: HouseMemoryBook = hass.data[DOMAIN][entry.entry_id]["book"]
-    entities = [
-        HouseMemorySensor(book, entry.entry_id, "rooms_count"),
-        HouseMemorySensor(book, entry.entry_id, "notes_count"),
-    ]
-    hass.data[DOMAIN][entry.entry_id]["entities"] = entities
-    async_add_entities(entities)
+async def async_setup_entry(
+    hass: HomeAssistant, entry: HouseMemoryConfigEntry, async_add_entities: AddEntitiesCallback
+) -> None:
+    async_add_entities(HouseMemorySensor(entry, key) for key in ("rooms_count", "notes_count"))
 
 
 class HouseMemorySensor(SensorEntity):
-    """House Memory summary sensor."""
+    """A count of the notes of a home."""
 
     _attr_has_entity_name = True
+    _attr_should_poll = False
     _attr_state_class = SensorStateClass.MEASUREMENT
+    # The notes can outgrow what the recorder keeps, and have no history to tell.
+    _unrecorded_attributes = frozenset({"rooms"})
 
-    def __init__(self, book: HouseMemoryBook, entry_id: str, key: str) -> None:
-        self._book = book
+    def __init__(self, entry: HouseMemoryConfigEntry, key: str) -> None:
+        self._book = entry.runtime_data
         self._key = key
         self._attr_translation_key = key
-        self._attr_unique_id = f"{entry_id}_{key}"
+        self._attr_unique_id = f"{entry.entry_id}_{key}"
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, entry.entry_id)},
+            name=entry.title,
+            entry_type=DeviceEntryType.SERVICE,
+        )
+
+    async def async_added_to_hass(self) -> None:
+        self.async_on_remove(self._book.async_listen(self.async_write_ha_state))
 
     @property
-    def native_value(self) -> Any:
-        return self._book.summary()[self._key]
+    def native_value(self) -> int:
+        return self._book.counts[self._key]
 
     @property
-    def extra_state_attributes(self) -> dict[str, Any]:
-        return {"rooms": self._book.rooms}
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        return {"rooms": self._book.rooms} if self._key == "notes_count" else None

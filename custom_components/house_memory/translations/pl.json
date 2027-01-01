@@ -2,20 +2,56 @@
   "config": {
     "step": {
       "user": {
-        "title": "House Memory",
+        "title": "Pamięć domu",
         "data": {
-          "home_name": "Home name"
+          "home_name": "Nazwa domu"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Już skonfigurowano"
     }
   },
   "entity": {
     "sensor": {
       "rooms_count": {
-        "name": "Documented rooms"
+        "name": "Opisane pomieszczenia"
       },
       "notes_count": {
-        "name": "Saved notes"
+        "name": "Zapisane notatki"
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Jest ich kilka: wskaż który."
+    }
+  },
+  "services": {
+    "add_note": {
+      "name": "Dodaj notatkę",
+      "description": "Zapisuje kod farby, rozmiar płytek lub wymiar pomieszczenia.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Dom",
+          "description": "Wymagane, gdy jest ich kilka."
+        },
+        "room": {
+          "name": "Pomieszczenie",
+          "description": "Kuchnia, łazienka…"
+        },
+        "category": {
+          "name": "Kategoria",
+          "description": "Farba, płytki, wymiar…"
+        },
+        "value": {
+          "name": "Wartość",
+          "description": "RAL 9010, 60 × 60 cm…"
+        },
+        "note": {
+          "name": "Notatka",
+          "description": "Dowolny tekst, opcjonalnie."
+        }
       }
     }
   }

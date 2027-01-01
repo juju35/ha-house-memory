@@ -2,11 +2,14 @@
   "config": {
     "step": {
       "user": {
-        "title": "Mémoire de la Maison",
+        "title": "Mémoire de la maison",
         "data": {
           "home_name": "Nom de la maison"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Déjà configuré"
     }
   },
   "entity": {
@@ -16,6 +19,39 @@
       },
       "notes_count": {
         "name": "Notes enregistrées"
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Il y en a plusieurs : précisez lequel."
+    }
+  },
+  "services": {
+    "add_note": {
+      "name": "Ajouter une note",
+      "description": "Garde une référence de peinture, une taille de carrelage ou une mesure pour une pièce.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Maison",
+          "description": "Nécessaire s'il y en a plusieurs."
+        },
+        "room": {
+          "name": "Pièce",
+          "description": "Cuisine, salle de bains…"
+        },
+        "category": {
+          "name": "Catégorie",
+          "description": "Peinture, carrelage, mesure…"
+        },
+        "value": {
+          "name": "Valeur",
+          "description": "RAL 9010, 60 × 60 cm…"
+        },
+        "note": {
+          "name": "Note",
+          "description": "Texte libre, facultatif."
+        }
       }
     }
   }

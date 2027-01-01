@@ -2,20 +2,56 @@
   "config": {
     "step": {
       "user": {
-        "title": "House Memory",
+        "title": "Память дома",
         "data": {
-          "home_name": "Home name"
+          "home_name": "Название дома"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Уже настроено"
     }
   },
   "entity": {
     "sensor": {
       "rooms_count": {
-        "name": "Documented rooms"
+        "name": "Описанные комнаты"
       },
       "notes_count": {
-        "name": "Saved notes"
+        "name": "Сохранённые заметки"
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Их несколько: укажите, какой."
+    }
+  },
+  "services": {
+    "add_note": {
+      "name": "Добавить заметку",
+      "description": "Хранит код краски, размер плитки или размеры комнаты.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Дом",
+          "description": "Нужно, если их несколько."
+        },
+        "room": {
+          "name": "Комната",
+          "description": "Кухня, ванная…"
+        },
+        "category": {
+          "name": "Категория",
+          "description": "Краска, плитка, размер…"
+        },
+        "value": {
+          "name": "Значение",
+          "description": "RAL 9010, 60 × 60 cm…"
+        },
+        "note": {
+          "name": "Заметка",
+          "description": "Свободный текст, необязательно."
+        }
       }
     }
   }

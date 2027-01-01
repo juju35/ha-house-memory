@@ -1,7 +1,12 @@
 {
   "domain": "house_memory",
   "name": "House Memory",
-  "codeowners": ["@juju35"],
+  "categories": [
+    "helpers.store_value"
+  ],
+  "codeowners": [
+    "@juju35"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/juju35/ha-house-memory",
   "integration_type": "service",

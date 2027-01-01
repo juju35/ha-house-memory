@@ -2,20 +2,56 @@
   "config": {
     "step": {
       "user": {
-        "title": "House Memory",
+        "title": "Memoria de la casa",
         "data": {
-          "home_name": "Home name"
+          "home_name": "Nombre de la casa"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Ya está configurado"
     }
   },
   "entity": {
     "sensor": {
       "rooms_count": {
-        "name": "Documented rooms"
+        "name": "Habitaciones documentadas"
       },
       "notes_count": {
-        "name": "Saved notes"
+        "name": "Notas guardadas"
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Hay varios: indica cuál."
+    }
+  },
+  "services": {
+    "add_note": {
+      "name": "Añadir una nota",
+      "description": "Guarda un código de pintura, un tamaño de azulejo o una medida de una habitación.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Casa",
+          "description": "Necesario si hay varios."
+        },
+        "room": {
+          "name": "Habitación",
+          "description": "Cocina, baño…"
+        },
+        "category": {
+          "name": "Categoría",
+          "description": "Pintura, azulejos, medida…"
+        },
+        "value": {
+          "name": "Valor",
+          "description": "RAL 9010, 60 × 60 cm…"
+        },
+        "note": {
+          "name": "Nota",
+          "description": "Texto libre, opcional."
+        }
       }
     }
   }

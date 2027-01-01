@@ -2,20 +2,56 @@
   "config": {
     "step": {
       "user": {
-        "title": "House Memory",
+        "title": "Paměť domu",
         "data": {
-          "home_name": "Home name"
+          "home_name": "Název domu"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Již nakonfigurováno"
     }
   },
   "entity": {
     "sensor": {
       "rooms_count": {
-        "name": "Documented rooms"
+        "name": "Zdokumentované místnosti"
       },
       "notes_count": {
-        "name": "Saved notes"
+        "name": "Uložené poznámky"
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Je jich více: uveďte který."
+    }
+  },
+  "services": {
+    "add_note": {
+      "name": "Přidat poznámku",
+      "description": "Uchová kód barvy, rozměr obkladu nebo míru místnosti.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Dům",
+          "description": "Potřebné, pokud jich je více."
+        },
+        "room": {
+          "name": "Místnost",
+          "description": "Kuchyně, koupelna…"
+        },
+        "category": {
+          "name": "Kategorie",
+          "description": "Barva, obklad, míra…"
+        },
+        "value": {
+          "name": "Hodnota",
+          "description": "RAL 9010, 60 × 60 cm…"
+        },
+        "note": {
+          "name": "Poznámka",
+          "description": "Volný text, nepovinné."
+        }
       }
     }
   }

@@ -4,9 +4,12 @@
       "user": {
         "title": "House Memory",
         "data": {
-          "home_name": "Home name"
+          "home_name": "Name of the home"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Already configured"
     }
   },
   "entity": {
@@ -16,6 +19,39 @@
       },
       "notes_count": {
         "name": "Saved notes"
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "There are several: say which one."
+    }
+  },
+  "services": {
+    "add_note": {
+      "name": "Add a note",
+      "description": "Keeps a paint code, a tile size or a measurement for a room.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Home",
+          "description": "Needed when there are several."
+        },
+        "room": {
+          "name": "Room",
+          "description": "Kitchen, bathroom…"
+        },
+        "category": {
+          "name": "Category",
+          "description": "Paint, tiles, measurement…"
+        },
+        "value": {
+          "name": "Value",
+          "description": "RAL 9010, 60 × 60 cm…"
+        },
+        "note": {
+          "name": "Note",
+          "description": "Free text, optional."
+        }
       }
     }
   }

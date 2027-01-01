@@ -2,20 +2,56 @@
   "config": {
     "step": {
       "user": {
-        "title": "House Memory",
+        "title": "Huisgeheugen",
         "data": {
-          "home_name": "Home name"
+          "home_name": "Naam van het huis"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Al geconfigureerd"
     }
   },
   "entity": {
     "sensor": {
       "rooms_count": {
-        "name": "Documented rooms"
+        "name": "Gedocumenteerde kamers"
       },
       "notes_count": {
-        "name": "Saved notes"
+        "name": "Opgeslagen notities"
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Er zijn er meerdere: geef aan welke."
+    }
+  },
+  "services": {
+    "add_note": {
+      "name": "Notitie toevoegen",
+      "description": "Bewaart een verfcode, een tegelmaat of een afmeting van een kamer.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Huis",
+          "description": "Nodig als er meerdere zijn."
+        },
+        "room": {
+          "name": "Kamer",
+          "description": "Keuken, badkamer…"
+        },
+        "category": {
+          "name": "Categorie",
+          "description": "Verf, tegels, maat…"
+        },
+        "value": {
+          "name": "Waarde",
+          "description": "RAL 9010, 60 × 60 cm…"
+        },
+        "note": {
+          "name": "Notitie",
+          "description": "Vrije tekst, optioneel."
+        }
       }
     }
   }

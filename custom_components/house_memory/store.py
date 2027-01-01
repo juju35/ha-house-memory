@@ -1,28 +1,49 @@
-"""In-memory and persistent room-note store for House Memory."""
+"""The notes of a home, kept across restarts."""
 
 from __future__ import annotations
 
+from collections.abc import Callable
+from copy import deepcopy
 from typing import Any
+
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers.storage import Store
+
+from .const import DOMAIN, STORAGE_VERSION
 
 
 class HouseMemoryBook:
-    """Tracks paint codes, tile sizes, measurements, and renovation notes per room."""
+    """Paint codes, tile sizes, measurements and notes, room by room."""
 
-    def __init__(self, initial: dict[str, list[dict[str, Any]]] | None = None) -> None:
-        self.rooms: dict[str, list[dict[str, Any]]] = dict(initial or {})
+    def __init__(self, hass: HomeAssistant, entry_id: str) -> None:
+        self._store: Store[dict[str, Any]] = Store(hass, STORAGE_VERSION, f"{DOMAIN}.{entry_id}")
+        self._rooms: dict[str, list[dict[str, str]]] = {}
+        self._listeners: set[Callable[[], None]] = set()
 
-    def add_note(self, room: str, category: str, value: str, note: str = "") -> dict[str, Any]:
-        """Add or append a reference entry for a room."""
-        key = room.strip()
-        entry = {"category": category.strip(), "value": value.strip(), "note": note.strip()}
-        self.rooms.setdefault(key, []).append(entry)
-        return entry
+    async def async_load(self) -> None:
+        self._rooms = (await self._store.async_load() or {}).get("rooms", {})
 
-    def summary(self) -> dict[str, Any]:
-        """Return counts and room breakdown."""
-        notes_count = sum(len(items) for items in self.rooms.values())
-        return {
-            "rooms_count": len(self.rooms),
-            "notes_count": notes_count,
-            "rooms": self.rooms,
-        }
+    async def async_remove(self) -> None:
+        await self._store.async_remove()
+
+    async def async_add_note(self, room: str, category: str, value: str, note: str = "") -> None:
+        """Add a note to a room, whatever the case its name is written in."""
+        name = next((known for known in self._rooms if known.casefold() == room.casefold()), room)
+        self._rooms.setdefault(name, []).append({"category": category, "value": value, "note": note})
+        await self._store.async_save({"rooms": self._rooms})
+        for listener in list(self._listeners):
+            listener()
+
+    @callback
+    def async_listen(self, listener: Callable[[], None]) -> Callable[[], None]:
+        self._listeners.add(listener)
+        return lambda: self._listeners.discard(listener)
+
+    @property
+    def rooms(self) -> dict[str, list[dict[str, str]]]:
+        """A copy: a state that holds the live notes would never be seen as changed."""
+        return deepcopy(self._rooms)
+
+    @property
+    def counts(self) -> dict[str, int]:
+        return {"rooms_count": len(self._rooms), "notes_count": sum(map(len, self._rooms.values()))}

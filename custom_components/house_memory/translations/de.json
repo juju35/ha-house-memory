@@ -2,20 +2,56 @@
   "config": {
     "step": {
       "user": {
-        "title": "House Memory",
+        "title": "Hausgedächtnis",
         "data": {
-          "home_name": "Home name"
+          "home_name": "Name des Hauses"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet"
     }
   },
   "entity": {
     "sensor": {
       "rooms_count": {
-        "name": "Documented rooms"
+        "name": "Dokumentierte Räume"
       },
       "notes_count": {
-        "name": "Saved notes"
+        "name": "Gespeicherte Notizen"
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Es gibt mehrere: Gib an, welches."
+    }
+  },
+  "services": {
+    "add_note": {
+      "name": "Notiz hinzufügen",
+      "description": "Merkt sich einen Farbcode, eine Fliesengröße oder ein Maß für einen Raum.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Haus",
+          "description": "Nötig, wenn es mehrere gibt."
+        },
+        "room": {
+          "name": "Raum",
+          "description": "Küche, Bad…"
+        },
+        "category": {
+          "name": "Kategorie",
+          "description": "Farbe, Fliesen, Maß…"
+        },
+        "value": {
+          "name": "Wert",
+          "description": "RAL 9010, 60 × 60 cm…"
+        },
+        "note": {
+          "name": "Notiz",
+          "description": "Freier Text, optional."
+        }
       }
     }
   }

@@ -2,20 +2,56 @@
   "config": {
     "step": {
       "user": {
-        "title": "House Memory",
+        "title": "Памет на дома",
         "data": {
-          "home_name": "Home name"
+          "home_name": "Име на дома"
         }
       }
+    },
+    "abort": {
+      "already_configured": "Вече е конфигурирано"
     }
   },
   "entity": {
     "sensor": {
       "rooms_count": {
-        "name": "Documented rooms"
+        "name": "Документирани стаи"
       },
       "notes_count": {
-        "name": "Saved notes"
+        "name": "Запазени бележки"
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Има няколко: посочете кое."
+    }
+  },
+  "services": {
+    "add_note": {
+      "name": "Добавяне на бележка",
+      "description": "Пази код на боя, размер на плочки или мярка за стая.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Дом",
+          "description": "Необходимо, ако има няколко."
+        },
+        "room": {
+          "name": "Стая",
+          "description": "Кухня, баня…"
+        },
+        "category": {
+          "name": "Категория",
+          "description": "Боя, плочки, мярка…"
+        },
+        "value": {
+          "name": "Стойност",
+          "description": "RAL 9010, 60 × 60 cm…"
+        },
+        "note": {
+          "name": "Бележка",
+          "description": "Свободен текст, по избор."
+        }
       }
     }
   }

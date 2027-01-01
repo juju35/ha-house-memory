@@ -1,24 +1,25 @@
 add_note:
-  name: Add room reference note
-  description: Save a paint code, tile size, measurement, or renovation note for a room.
   fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: house_memory
     room:
-      name: Room
       required: true
+      example: Kitchen
       selector:
         text:
     category:
-      name: Category
       required: true
+      example: Paint
       selector:
         text:
     value:
-      name: Value
       required: true
+      example: RAL 9010
       selector:
         text:
     note:
-      name: Note
-      required: false
       selector:
         text:
+          multiline: true
