@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Husets minne",
+        "data": {
+          "home_name": "Husets namn"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Redan konfigurerad"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "rooms_count": {
+        "name": "Dokumenterade rum"
+      },
+      "notes_count": {
+        "name": "Sparade anteckningar"
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Det finns flera: ange vilken."
+    }
+  },
+  "services": {
+    "add_note": {
+      "name": "Lägg till en anteckning",
+      "description": "Sparar en färgkod, en kakelstorlek eller ett mått för ett rum.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Hus",
+          "description": "Behövs om det finns flera."
+        },
+        "room": {
+          "name": "Rum",
+          "description": "Kök, badrum…"
+        },
+        "category": {
+          "name": "Kategori",
+          "description": "Färg, kakel, mått…"
+        },
+        "value": {
+          "name": "Värde",
+          "description": "RAL 9010, 60 × 60 cm…"
+        },
+        "note": {
+          "name": "Anteckning",
+          "description": "Fri text, valfritt."
+        }
+      }
+    }
+  }
+}

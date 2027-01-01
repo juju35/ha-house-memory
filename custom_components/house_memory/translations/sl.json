@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Spomin hiše",
+        "data": {
+          "home_name": "Ime hiše"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Že nastavljeno"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "rooms_count": {
+        "name": "Dokumentirani prostori"
+      },
+      "notes_count": {
+        "name": "Shranjeni zapiski"
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Več jih je: navedite katerega."
+    }
+  },
+  "services": {
+    "add_note": {
+      "name": "Dodaj zapisek",
+      "description": "Shrani kodo barve, velikost ploščic ali mero prostora.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Hiša",
+          "description": "Potrebno, če jih je več."
+        },
+        "room": {
+          "name": "Prostor",
+          "description": "Kuhinja, kopalnica…"
+        },
+        "category": {
+          "name": "Kategorija",
+          "description": "Barva, ploščice, mera…"
+        },
+        "value": {
+          "name": "Vrednost",
+          "description": "RAL 9010, 60 × 60 cm…"
+        },
+        "note": {
+          "name": "Zapisek",
+          "description": "Prosto besedilo, neobvezno."
+        }
+      }
+    }
+  }
+}

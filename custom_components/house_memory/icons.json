@@ -1,0 +1,17 @@
+{
+  "entity": {
+    "sensor": {
+      "rooms_count": {
+        "default": "mdi:floor-plan"
+      },
+      "notes_count": {
+        "default": "mdi:notebook-outline"
+      }
+    }
+  },
+  "services": {
+    "add_note": {
+      "service": "mdi:notebook-plus-outline"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Пам'ять дому",
+        "data": {
+          "home_name": "Назва дому"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Вже налаштовано"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "rooms_count": {
+        "name": "Описані кімнати"
+      },
+      "notes_count": {
+        "name": "Збережені нотатки"
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Їх кілька: вкажіть, який."
+    }
+  },
+  "services": {
+    "add_note": {
+      "name": "Додати нотатку",
+      "description": "Зберігає код фарби, розмір плитки або розміри кімнати.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Дім",
+          "description": "Потрібно, якщо їх кілька."
+        },
+        "room": {
+          "name": "Кімната",
+          "description": "Кухня, ванна…"
+        },
+        "category": {
+          "name": "Категорія",
+          "description": "Фарба, плитка, розмір…"
+        },
+        "value": {
+          "name": "Значення",
+          "description": "RAL 9010, 60 × 60 cm…"
+        },
+        "note": {
+          "name": "Нотатка",
+          "description": "Довільний текст, необов'язково."
+        }
+      }
+    }
+  }
+}

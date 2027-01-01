@@ -1,0 +1,25 @@
+add_note:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: house_memory
+    room:
+      required: true
+      example: Kitchen
+      selector:
+        text:
+    category:
+      required: true
+      example: Paint
+      selector:
+        text:
+    value:
+      required: true
+      example: RAL 9010
+      selector:
+        text:
+    note:
+      selector:
+        text:
+          multiline: true

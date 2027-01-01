@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Otthon emlékezete",
+        "data": {
+          "home_name": "Az otthon neve"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Már be van állítva"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "rooms_count": {
+        "name": "Dokumentált helyiségek"
+      },
+      "notes_count": {
+        "name": "Mentett jegyzetek"
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Több van: adja meg, melyik."
+    }
+  },
+  "services": {
+    "add_note": {
+      "name": "Jegyzet hozzáadása",
+      "description": "Megőrzi egy helyiség festékkódját, csempeméretét vagy méretét.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Otthon",
+          "description": "Akkor kell, ha több van."
+        },
+        "room": {
+          "name": "Helyiség",
+          "description": "Konyha, fürdő…"
+        },
+        "category": {
+          "name": "Kategória",
+          "description": "Festék, csempe, méret…"
+        },
+        "value": {
+          "name": "Érték",
+          "description": "RAL 9010, 60 × 60 cm…"
+        },
+        "note": {
+          "name": "Jegyzet",
+          "description": "Szabad szöveg, nem kötelező."
+        }
+      }
+    }
+  }
+}

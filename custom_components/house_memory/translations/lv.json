@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mājas atmiņa",
+        "data": {
+          "home_name": "Mājas nosaukums"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Jau konfigurēts"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "rooms_count": {
+        "name": "Dokumentētās telpas"
+      },
+      "notes_count": {
+        "name": "Saglabātās piezīmes"
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Ir vairāki: norādiet, kurš."
+    }
+  },
+  "services": {
+    "add_note": {
+      "name": "Pievienot piezīmi",
+      "description": "Saglabā telpas krāsas kodu, flīžu izmēru vai mērījumu.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Māja",
+          "description": "Vajadzīgs, ja ir vairāki."
+        },
+        "room": {
+          "name": "Telpa",
+          "description": "Virtuve, vannasistaba…"
+        },
+        "category": {
+          "name": "Kategorija",
+          "description": "Krāsa, flīzes, mērs…"
+        },
+        "value": {
+          "name": "Vērtība",
+          "description": "RAL 9010, 60 × 60 cm…"
+        },
+        "note": {
+          "name": "Piezīme",
+          "description": "Brīvs teksts, neobligāts."
+        }
+      }
+    }
+  }
+}

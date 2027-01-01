@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Μνήμη του σπιτιού",
+        "data": {
+          "home_name": "Όνομα του σπιτιού"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Έχει ήδη ρυθμιστεί"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "rooms_count": {
+        "name": "Καταγεγραμμένα δωμάτια"
+      },
+      "notes_count": {
+        "name": "Αποθηκευμένες σημειώσεις"
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Υπάρχουν περισσότερα: ορίστε ποιο."
+    }
+  },
+  "services": {
+    "add_note": {
+      "name": "Προσθήκη σημείωσης",
+      "description": "Κρατά κωδικό χρώματος, μέγεθος πλακιδίου ή μέτρηση για ένα δωμάτιο.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Σπίτι",
+          "description": "Απαιτείται αν υπάρχουν περισσότερα."
+        },
+        "room": {
+          "name": "Δωμάτιο",
+          "description": "Κουζίνα, μπάνιο…"
+        },
+        "category": {
+          "name": "Κατηγορία",
+          "description": "Χρώμα, πλακάκια, μέτρηση…"
+        },
+        "value": {
+          "name": "Τιμή",
+          "description": "RAL 9010, 60 × 60 cm…"
+        },
+        "note": {
+          "name": "Σημείωση",
+          "description": "Ελεύθερο κείμενο, προαιρετικό."
+        }
+      }
+    }
+  }
+}

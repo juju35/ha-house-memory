@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Меморија куће",
+        "data": {
+          "home_name": "Назив куће"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Већ је подешено"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "rooms_count": {
+        "name": "Документоване собе"
+      },
+      "notes_count": {
+        "name": "Сачуване белешке"
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Има их више: наведите који."
+    }
+  },
+  "services": {
+    "add_note": {
+      "name": "Додај белешку",
+      "description": "Чува шифру боје, величину плочица или меру собе.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Кућа",
+          "description": "Потребно ако их има више."
+        },
+        "room": {
+          "name": "Соба",
+          "description": "Кухиња, купатило…"
+        },
+        "category": {
+          "name": "Категорија",
+          "description": "Боја, плочице, мера…"
+        },
+        "value": {
+          "name": "Вредност",
+          "description": "RAL 9010, 60 × 60 cm…"
+        },
+        "note": {
+          "name": "Белешка",
+          "description": "Слободан текст, опционо."
+        }
+      }
+    }
+  }
+}

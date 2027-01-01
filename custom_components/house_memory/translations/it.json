@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Memoria della casa",
+        "data": {
+          "home_name": "Nome della casa"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Già configurato"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "rooms_count": {
+        "name": "Stanze documentate"
+      },
+      "notes_count": {
+        "name": "Note salvate"
+      }
+    }
+  },
+  "exceptions": {
+    "which_one": {
+      "message": "Ce ne sono più di uno: indica quale."
+    }
+  },
+  "services": {
+    "add_note": {
+      "name": "Aggiungi una nota",
+      "description": "Conserva un codice colore, una misura di piastrella o una misura di una stanza.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Casa",
+          "description": "Necessario se ce ne sono più di uno."
+        },
+        "room": {
+          "name": "Stanza",
+          "description": "Cucina, bagno…"
+        },
+        "category": {
+          "name": "Categoria",
+          "description": "Vernice, piastrelle, misura…"
+        },
+        "value": {
+          "name": "Valore",
+          "description": "RAL 9010, 60 × 60 cm…"
+        },
+        "note": {
+          "name": "Nota",
+          "description": "Testo libero, facoltativo."
+        }
+      }
+    }
+  }
+}
