@@ -78,7 +78,7 @@ async def test_diagnostics_hold_no_note(hass) -> None:
 async def test_failed_write_is_told_and_not_included_in_a_later_save(hass, monkeypatch) -> None:
     book = (await _setup(hass)).runtime_data
 
-    async def fail(_store, _data):
+    async def fail(*_args):
         raise WriteError("disk full")
 
     # Where Home Assistant writes: it logs the error and does not raise it.
