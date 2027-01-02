@@ -72,3 +72,17 @@ async def test_diagnostics_hold_no_note(hass) -> None:
     found = await async_get_config_entry_diagnostics(hass, entry)
     assert found["notes_count"] == 1
     assert "Kitchen" not in json.dumps(found)
+
+
+async def test_failed_write_is_not_included_in_a_later_save(hass, monkeypatch) -> None:
+    book = (await _setup(hass)).runtime_data
+
+    async def fail(_store, _data):
+        raise OSError
+
+    with monkeypatch.context() as patch:
+        patch.setattr(type(book._store), "async_save", fail)
+        with pytest.raises(OSError):
+            await book.async_add_note("Hall", "Paint", "failed")
+    await book.async_add_note("Hall", "Paint", "saved")
+    assert [note["value"] for note in book.rooms["Hall"]] == ["saved"]
