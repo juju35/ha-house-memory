@@ -25,6 +25,9 @@
   "exceptions": {
     "which_one": {
       "message": "Їх кілька: вкажіть, який."
+    },
+    "not_saved": {
+      "message": "Не вдалося зберегти нотатку. Перевірте вільне місце та журнали Home Assistant."
     }
   },
   "services": {

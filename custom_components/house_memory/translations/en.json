@@ -25,6 +25,9 @@
   "exceptions": {
     "which_one": {
       "message": "There are several: say which one."
+    },
+    "not_saved": {
+      "message": "The note could not be saved. Check the free space and the logs of Home Assistant."
     }
   },
   "services": {

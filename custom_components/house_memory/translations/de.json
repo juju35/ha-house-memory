@@ -25,6 +25,9 @@
   "exceptions": {
     "which_one": {
       "message": "Es gibt mehrere: Gib an, welches."
+    },
+    "not_saved": {
+      "message": "Die Notiz konnte nicht gespeichert werden. Prüfe den freien Speicherplatz und die Protokolle von Home Assistant."
     }
   },
   "services": {

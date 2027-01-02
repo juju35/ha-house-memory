@@ -5,7 +5,8 @@ import json
 import pytest
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.data_entry_flow import FlowResultType
-from homeassistant.exceptions import ServiceValidationError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeassistant.util.file import WriteError
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_capture_events
 
 from custom_components.house_memory.const import CONF_HOME_NAME, DOMAIN, SERVICE_ADD_NOTE
@@ -74,15 +75,17 @@ async def test_diagnostics_hold_no_note(hass) -> None:
     assert "Kitchen" not in json.dumps(found)
 
 
-async def test_failed_write_is_not_included_in_a_later_save(hass, monkeypatch) -> None:
+async def test_failed_write_is_told_and_not_included_in_a_later_save(hass, monkeypatch) -> None:
     book = (await _setup(hass)).runtime_data
 
     async def fail(_store, _data):
-        raise OSError
+        raise WriteError("disk full")
 
+    # Where Home Assistant writes: it logs the error and does not raise it.
     with monkeypatch.context() as patch:
-        patch.setattr(type(book._store), "async_save", fail)
-        with pytest.raises(OSError):
-            await book.async_add_note("Hall", "Paint", "failed")
-    await book.async_add_note("Hall", "Paint", "saved")
+        patch.setattr(type(book._store), "_async_write_data", fail)
+        with pytest.raises(HomeAssistantError):
+            await _add(hass, "Hall", "failed")
+    assert hass.states.get("sensor.home_saved_notes").state == "0"
+    await _add(hass, "Hall", "saved")
     assert [note["value"] for note in book.rooms["Hall"]] == ["saved"]

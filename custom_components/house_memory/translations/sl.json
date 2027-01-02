@@ -25,6 +25,9 @@
   "exceptions": {
     "which_one": {
       "message": "Več jih je: navedite katerega."
+    },
+    "not_saved": {
+      "message": "Opombe ni bilo mogoče shraniti. Preverite prosti prostor in dnevnike Home Assistant."
     }
   },
   "services": {

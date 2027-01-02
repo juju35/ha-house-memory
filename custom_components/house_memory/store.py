@@ -8,6 +8,7 @@ from copy import deepcopy
 from typing import Any
 
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.storage import Store
 
 from .const import DOMAIN, STORAGE_VERSION
@@ -35,6 +36,9 @@ class HouseMemoryBook:
             entry = {"category": category, "value": value, "note": note}
             rooms = {**self._rooms, name: [*self._rooms.get(name, []), entry]}
             await self._store.async_save({"rooms": rooms})
+            # Home Assistant only logs a write that failed: what is on the disk tells it.
+            if (await self._store.async_load() or {}).get("rooms") != rooms:
+                raise HomeAssistantError(translation_domain=DOMAIN, translation_key="not_saved")
             self._rooms = rooms
         for listener in list(self._listeners):
             listener()

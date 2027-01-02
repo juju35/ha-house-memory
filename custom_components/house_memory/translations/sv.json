@@ -25,6 +25,9 @@
   "exceptions": {
     "which_one": {
       "message": "Det finns flera: ange vilken."
+    },
+    "not_saved": {
+      "message": "Anteckningen kunde inte sparas. Kontrollera ledigt utrymme och loggarna i Home Assistant."
     }
   },
   "services": {

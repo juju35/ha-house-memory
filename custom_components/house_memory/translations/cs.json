@@ -25,6 +25,9 @@
   "exceptions": {
     "which_one": {
       "message": "Je jich více: uveďte který."
+    },
+    "not_saved": {
+      "message": "Poznámku se nepodařilo uložit. Zkontrolujte volné místo a protokoly Home Assistant."
     }
   },
   "services": {

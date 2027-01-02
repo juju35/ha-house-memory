@@ -25,6 +25,9 @@
   "exceptions": {
     "which_one": {
       "message": "Jest ich kilka: wskaż który."
+    },
+    "not_saved": {
+      "message": "Nie udało się zapisać notatki. Sprawdź wolne miejsce i dzienniki Home Assistant."
     }
   },
   "services": {

@@ -25,6 +25,9 @@
   "exceptions": {
     "which_one": {
       "message": "Der er flere: angiv hvilken."
+    },
+    "not_saved": {
+      "message": "Noten kunne ikke gemmes. Kontrollér den ledige plads og Home Assistants logfiler."
     }
   },
   "services": {

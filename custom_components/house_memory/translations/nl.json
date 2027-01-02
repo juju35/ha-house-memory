@@ -25,6 +25,9 @@
   "exceptions": {
     "which_one": {
       "message": "Er zijn er meerdere: geef aan welke."
+    },
+    "not_saved": {
+      "message": "De notitie kon niet worden opgeslagen. Controleer de vrije ruimte en de logboeken van Home Assistant."
     }
   },
   "services": {

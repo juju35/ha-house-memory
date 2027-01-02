@@ -25,6 +25,9 @@
   "exceptions": {
     "which_one": {
       "message": "Több van: adja meg, melyik."
+    },
+    "not_saved": {
+      "message": "A jegyzetet nem sikerült menteni. Ellenőrizze a szabad helyet és a Home Assistant naplóit."
     }
   },
   "services": {
