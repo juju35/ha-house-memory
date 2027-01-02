@@ -25,6 +25,9 @@
   "exceptions": {
     "which_one": {
       "message": "Има няколко: посочете кое."
+    },
+    "not_saved": {
+      "message": "Бележката не можа да бъде запазена. Проверете свободното място и дневниците на Home Assistant."
     }
   },
   "services": {

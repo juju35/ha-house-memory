@@ -3,7 +3,7 @@
 from typing import Final
 
 DOMAIN: Final = "house_memory"
-VERSION: Final = "1.0.1"
+VERSION: Final = "1.0.2"
 CONF_HOME_NAME: Final = "home_name"
 STORAGE_VERSION: Final = 1
 SERVICE_ADD_NOTE: Final = "add_note"

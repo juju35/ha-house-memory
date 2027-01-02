@@ -25,6 +25,9 @@
   "exceptions": {
     "which_one": {
       "message": "Il y en a plusieurs : précisez lequel."
+    },
+    "not_saved": {
+      "message": "La note n’a pas pu être enregistrée. Vérifiez l’espace libre et les journaux de Home Assistant."
     }
   },
   "services": {

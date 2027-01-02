@@ -25,6 +25,9 @@
   "exceptions": {
     "which_one": {
       "message": "Ir vairāki: norādiet, kurš."
+    },
+    "not_saved": {
+      "message": "Piezīmi neizdevās saglabāt. Pārbaudiet brīvo vietu un Home Assistant žurnālus."
     }
   },
   "services": {

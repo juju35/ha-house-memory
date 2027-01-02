@@ -25,6 +25,9 @@
   "exceptions": {
     "which_one": {
       "message": "Sunt mai multe: precizați care."
+    },
+    "not_saved": {
+      "message": "Nota nu a putut fi salvată. Verificați spațiul liber și jurnalele Home Assistant."
     }
   },
   "services": {

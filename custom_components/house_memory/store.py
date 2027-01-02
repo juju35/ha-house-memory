@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Callable
 from copy import deepcopy
 from typing import Any
 
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.storage import Store
 
 from .const import DOMAIN, STORAGE_VERSION
@@ -17,6 +19,7 @@ class HouseMemoryBook:
 
     def __init__(self, hass: HomeAssistant, entry_id: str) -> None:
         self._store: Store[dict[str, Any]] = Store(hass, STORAGE_VERSION, f"{DOMAIN}.{entry_id}")
+        self._write_lock = asyncio.Lock()
         self._rooms: dict[str, list[dict[str, str]]] = {}
         self._listeners: set[Callable[[], None]] = set()
 
@@ -28,9 +31,15 @@ class HouseMemoryBook:
 
     async def async_add_note(self, room: str, category: str, value: str, note: str = "") -> None:
         """Add a note to a room, whatever the case its name is written in."""
-        name = next((known for known in self._rooms if known.casefold() == room.casefold()), room)
-        self._rooms.setdefault(name, []).append({"category": category, "value": value, "note": note})
-        await self._store.async_save({"rooms": self._rooms})
+        async with self._write_lock:
+            name = next((known for known in self._rooms if known.casefold() == room.casefold()), room)
+            entry = {"category": category, "value": value, "note": note}
+            rooms = {**self._rooms, name: [*self._rooms.get(name, []), entry]}
+            await self._store.async_save({"rooms": rooms})
+            # Home Assistant only logs a write that failed: what is on the disk tells it.
+            if (await self._store.async_load() or {}).get("rooms") != rooms:
+                raise HomeAssistantError(translation_domain=DOMAIN, translation_key="not_saved")
+            self._rooms = rooms
         for listener in list(self._listeners):
             listener()
 

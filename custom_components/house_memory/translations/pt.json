@@ -25,6 +25,9 @@
   "exceptions": {
     "which_one": {
       "message": "Há vários: indique qual."
+    },
+    "not_saved": {
+      "message": "Não foi possível guardar a nota. Verifique o espaço livre e os registos do Home Assistant."
     }
   },
   "services": {

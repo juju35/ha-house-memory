@@ -25,6 +25,9 @@
   "exceptions": {
     "which_one": {
       "message": "Ima ih više: navedite koji."
+    },
+    "not_saved": {
+      "message": "Beleška nije sačuvana. Proverite slobodan prostor i zapise Home Assistant-a."
     }
   },
   "services": {
