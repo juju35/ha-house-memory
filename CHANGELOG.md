@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.2 - 2027-01-02
 
 ### Fixes
 - A note that could not be written to the disk is refused with an error, instead of being shown until the next restart
